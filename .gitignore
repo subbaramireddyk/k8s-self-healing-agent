@@ -1,0 +1,47 @@
+# Binaries
+bin/
+dist/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+coverage.out
+coverage.html
+
+# Go workspace file
+go.work
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Local configuration
+config/config.yaml
+config/rules.yaml
+
+# Temporary files
+tmp/
+*.tmp
+*.log
+
+# Helm
+charts/*.tgz
+.helm/
+
+# Build artifacts
+*.tar.gz
+*.zip
+
+# Environment
+.env
+.env.local
