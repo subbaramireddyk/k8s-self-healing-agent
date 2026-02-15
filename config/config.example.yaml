@@ -1,0 +1,42 @@
+agent:
+  mode: manual  # manual or autonomous
+  checkInterval: 30s
+  namespaces: 
+    - default
+    - production
+  excludeNamespaces:
+    - kube-system
+    - kube-public
+    - kube-node-lease
+  dryRun: false
+
+notifications:
+  teams:
+    enabled: true
+    webhookURL: ${TEAMS_WEBHOOK_URL}
+    approvalTimeout: 15m
+  
+  slack:
+    enabled: false
+    webhookURL: ${SLACK_WEBHOOK_URL}
+    token: ${SLACK_TOKEN}
+    channel: "#k8s-alerts"
+    approvalTimeout: 15m
+  
+  email:
+    enabled: false
+    smtpServer: smtp.gmail.com
+    smtpPort: 587
+    from: k8s-healing@example.com
+    to:
+      - ops-team@example.com
+    username: ${EMAIL_USERNAME}
+    password: ${EMAIL_PASSWORD}
+
+kubernetes:
+  inCluster: true  # Set to false for local development
+  kubeconfig: ""   # Path to kubeconfig file (if inCluster is false)
+
+logging:
+  level: info  # debug, info, warn, error
+  format: json # json, console

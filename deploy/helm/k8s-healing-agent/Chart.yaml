@@ -1,0 +1,17 @@
+apiVersion: v2
+name: k8s-healing-agent
+description: A Kubernetes self-healing agent that detects and remediates pod issues
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - kubernetes
+  - automation
+  - self-healing
+  - monitoring
+home: https://github.com/subbaramireddyk/k8s-self-healing-agent
+sources:
+  - https://github.com/subbaramireddyk/k8s-self-healing-agent
+maintainers:
+  - name: Subbaramireddy K
+    email: subbaramireddyk@users.noreply.github.com

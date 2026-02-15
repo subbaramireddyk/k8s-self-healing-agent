@@ -1,0 +1,61 @@
+rules:
+  - name: cleanup-createcontainer-errors
+    enabled: true
+    detector:
+      errorType: CreateContainerError
+      minAge: 5m
+      minRestarts: 3
+    action:
+      type: delete
+      requireApproval: true
+    notification:
+      severity: high
+
+  - name: cleanup-imagepull-errors
+    enabled: true
+    detector:
+      errorType: ImagePullBackOff
+      minAge: 10m
+      minRestarts: 0
+    action:
+      type: alert
+      requireApproval: false
+    notification:
+      severity: medium
+
+  - name: restart-crashloop-pods
+    enabled: true
+    detector:
+      errorType: CrashLoopBackOff
+      minAge: 3m
+      minRestarts: 5
+    action:
+      type: restart
+      requireApproval: true
+    notification:
+      severity: high
+
+  - name: cleanup-oom-killed
+    enabled: true
+    detector:
+      errorType: OOMKilled
+      minAge: 2m
+      minRestarts: 2
+    action:
+      type: delete
+      requireApproval: true
+    notification:
+      severity: critical
+
+  - name: scale-down-failing-deployment
+    enabled: false
+    detector:
+      errorType: CrashLoopBackOff
+      minAge: 15m
+      minRestarts: 10
+    action:
+      type: scale
+      scaleReplicas: 0
+      requireApproval: true
+    notification:
+      severity: critical
